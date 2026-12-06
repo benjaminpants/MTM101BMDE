@@ -37,7 +37,8 @@ namespace MTM101BaldAPI
 					style = FontStyles.Normal,
 					size = new IntVector2(102, 32),
 					position = new IntVector2(77, 128),
-					fontSize = (int)font.FontSize()
+					fontSize = (int)font.FontSize(),
+					font = font.FontAsset()
 				}
 			};
 			return doorMat;
