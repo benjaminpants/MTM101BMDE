@@ -57,7 +57,7 @@ namespace MTM101BaldAPI
     {
         internal static ManualLogSource Log = new ManualLogSource("Baldi's Basics Plus Dev API Pre Initialization");
         public const string ModGUID = "mtm101.rulerp.bbplus.baldidevapi";
-        public const string VersionNumber = "11.2.0.1";
+        public const string VersionNumber = "11.3.0.2";
 
         /// <summary>
         /// The version of the API, applicable when BepInEx cache messes up the version number.
@@ -503,6 +503,7 @@ namespace MTM101BaldAPI
                     case "Tutorial":
                         x.AddMeta(this, new string[] { "tutorial" });
                         break;
+                    case "NpcClipTest":
                     case "LightTest":
                     case "EventTest":
                         x.AddMeta(this, new string[] { "debug", "unused" });
@@ -812,6 +813,9 @@ PRESS ALT+F4 TO EXIT THE GAME.
             }
             Time.timeScale = 0f; // pause everything else
             error.gameObject.SetActive(true);
+            Log.LogError("CauseCrash called by: " + plug.Metadata.GUID);
+            Log.LogError(e.ToString());
+            Log.LogError("Below is rethrow of error. Future API versions will not rethrow.");
             throw e; //rethrow the error
         }
 
